@@ -1,7 +1,8 @@
 
 ## Install Google's depot_tools ([ref](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up))
 
-### MacOS
+**MacOS**
+
 * `git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git`
 * `sudo echo "export PATH=/path/to/depot_tools:$PATH" >> ~/.zshrc`
 
@@ -23,6 +24,9 @@
 * `ninja -C out/Default`
 
 ### Building Shared Libraries ([ref](https://stackoverflow.com/questions/55302553/how-to-build-dynamic-shared-libraries-of-crashpad))
+
+**Windows**
+
 After running `gn gen out\Default`, you can edit the `out\Default\toolchain.ninja` file to add extra compiler flags to the command for the cc and cxx rules.
 ``` ninja
 rule cc
