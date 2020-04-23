@@ -188,4 +188,8 @@ Verify that the correct sym file has been uploaded to BugSplat on the [Symbols](
 
 Click symbol store link to be taken to the Symbol Details page. Click the link in the download column and open the sym file in a text editor. If the identifier at top of the sym file does not match the identifier from the Debugger Output it is not the correct sym file.
 
+```
+MODULE mac x86_64 63DE7DDC72203043B92951A0582ADE1B0 myQtCrasher
+```
+
 Finally, if you are using copy protection or anti-cheat software, ensure that dump_syms has been run after your executable has been modified by your copy protection or anti-cheat solution.
