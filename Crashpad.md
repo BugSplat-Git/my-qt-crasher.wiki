@@ -162,7 +162,7 @@ Open `breakpad/src/src/tools/mac/dump_syms/dump_syms.xcodeproj`. Switch the conf
 
 Open `breakpad/src/src/tools/mac/sym_upload/symupload.xcodeproj` and build the project. The report navigator tab (icon looks like a chat bubble in Xcode 11) will show you the file system location with the compiled executable. Copy the sym_upload executable into your project.
 
-> If your application generates large sym file sizes, or your network bandwidth is limited you may run into upload timeouts. If this happens, increase the value of `timeoutInterval` in `breakpad/src/src/common/mac/HTTPMultipartUpload.m`.
+> If your application generates large sym file sizes, or your network bandwidth is limited you may run into upload timeouts. If this happens, increase the value of `timeoutInterval` in `breakpad/src/src/common/mac/HTTPMultipartUpload.m` and rebuild the symupload project.
 
 ### Running symupload
 
