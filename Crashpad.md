@@ -48,21 +48,28 @@ CONFIG += force_debug_info
 CONFIG += separate_debug_info
 
 # Include directories for Crashpad libraries
-INCLUDEPATH += $$_PRO_FILE_PWD_/Crashpad/Include/crashpad
-INCLUDEPATH += $$_PRO_FILE_PWD_/Crashpad/Include/crashpad/third_party/mini_chromium/mini_chromium
+INCLUDEPATH += $$PWD/Crashpad/Include/crashpad
+INCLUDEPATH += $$PWD/Crashpad/Include/crashpad/third_party/mini_chromium/mini_chromium
 
 # Crashpad rules for MacOS
 macx {
     # Crashpad libraries
-    LIBS += -L$$_PRO_FILE_PWD_/Crashpad/Libraries/MacOS/ -lbase
-    LIBS += -L$$_PRO_FILE_PWD_/Crashpad/Libraries/MacOS/ -lutil
-    LIBS += -L$$_PRO_FILE_PWD_/Crashpad/Libraries/MacOS/ -lclient
-    LIBS += "$$_PRO_FILE_PWD_/Crashpad/Libraries/MacOS/util/mach/*.o"
+    LIBS += -L$$PWD/Crashpad/Libraries/MacOS/ -lbase
+    LIBS += -L$$PWD/Crashpad/Libraries/MacOS/ -lutil
+    LIBS += -L$$PWD/Crashpad/Libraries/MacOS/ -lclient
+    LIBS += "$$PWD/Crashpad/Libraries/MacOS/util/mach/*.o"
 
     # System libraries
     LIBS += -L/usr/lib/ -lbsm
     LIBS += -framework AppKit
     LIBS += -framework Security
+
+    # Copy crashpad_handler to build directory
+    crashpad.commands = mkdir -p $$OUT_PWD/crashpad && cp $$PWD/Crashpad/Bin/MacOS/crashpad_handler $$OUT_PWD/crashpad
+    first.depends = $(first) crashpad
+    export(first.depends)
+    export(copydata.commands)
+    QMAKE_EXTRA_TARGETS += first crashpad
 }
 ```
 
@@ -76,13 +83,13 @@ Add the following snippet to the entry point of your application:
 bool initializeCrashpad(char *dbName, char *appName, char *appVersion )
 {
     // Ensure that handler is shipped with your application
-    base::FilePath handler("/Users/bobby/Desktop/bugsplat/crashpad/crashpad/out/Default/crashpad_handler");
-    
+    base::FilePath handler("../../../crashpad/crashpad_handler");
+
     // Directory where reports will be saved. Important! Must be writable or crashpad_handler will crash.
-    base::FilePath reportsDir("/Users/bobby/Desktop/qt/crashpad/reports");
-    
+    base::FilePath reportsDir("../../../crashpad");
+
     // Directory where metrics will be saved. Important! Must be writable or crashpad_handler will crash.
-    base::FilePath metricsDir("/Users/bobby/Desktop/qt/crashpad");
+    base::FilePath metricsDir("../../../crashpad");
 
     // Configure url with your BugSplat database
     std::string url;
