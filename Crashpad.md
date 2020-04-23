@@ -176,7 +176,7 @@ Run your application to generate a crash report. The crash report should show up
 
 // TODO BG myQtCrasher sample image
 
-### Troubleshooting
+## Troubleshooting
 
 The Debugger Output tab on the Crash page will show you the output from minidump_stackwalk. If file names and line numbers are not being displayed in the stack trace, the most common cause is mismatch sym files. Look for the following line in the Debugger Output tab to determine the identifier of the module that was loaded at crash time.
 
