@@ -36,11 +36,11 @@ rule cc
 
 ## Integrating Crashpad with Qt
 
-### Linking
+### Linking ([ref](https://groups.google.com/a/chromium.org/forum/#!topic/crashpad-dev/XVggc7kvlNs))
 
 **MacOS**
 
-Building Crashpad outputs several .a files which need to be added to your project along with the corresponding include directories. In addition to the .a files Crashpad generates a collection of .o files that need to be included. You will also need to link with libbsm, Security.Framework and AppKit.Framework. Finally, you'll need to add config parameters force_debug_info and separate_debug_info.
+Building Crashpad outputs several .a files which need to be added to your project along with the corresponding include directories. In addition to the .a files Crashpad generates a collection of .o files that need to be included. You will also need to link with `libbsm`, `Security.Framework` and `AppKit.Framework`. Finally, you'll need to add config parameters `force_debug_info` and `separate_debug_info`. The following is a snippet from the myQtCrasher.pro file:
 
 ```
 # Create a dSYM file for dump_syms
@@ -73,7 +73,7 @@ macx {
 }
 ```
 
-### Configuring Crashpad
+### Configuring Crashpad ([ref](https://www.bugsplat.com/docs/sdk/crashpad/))
 
 Building Crashpad outputs the crashpad_handler executable. Copy this file into your project and note its path. Ensure that this file is distributed with your application.
 
@@ -150,7 +150,7 @@ Ensure your project builds before moving on to the next step.
 
 The Crashpad repository is missing a few tools that are available in the Breakpad repository. In order to generate sym files from your compiled executable you'll need to clone the Breakpad repository and build the dump_syms utility.
 
-### Getting the Breakpad source
+### Getting the Breakpad source ([ref](https://github.com/google/breakpad/blob/master/README.md))
 
 * `mkdir ~/breakpad`
 * `cd ~/breakpad`
@@ -162,7 +162,7 @@ The Crashpad repository is missing a few tools that are available in the Breakpa
 
 Open `breakpad/src/src/tools/mac/dump_syms/dump_syms.xcodeproj`. Switch the configuration to dump_syms and build the project. The report navigator tab (icon looks like a chat bubble in Xcode 11) will show you the file system location with the compiled executable. Copy the dump_syms executable into your project.
 
-### Running dump_syms
+### Running dump_syms ([ref](https://github.com/google/breakpad/blob/a2d3e8b2d5f8f3de06eefec50566c9a54d7cf0a6/src/tools/mac/dump_syms/dump_syms_tool.cc#L193))
 
 * `./dump_syms -g path/to/myApp.dSYM path/to/myApp > myApp.sym`
 
@@ -176,7 +176,7 @@ Open `breakpad/src/src/tools/mac/sym_upload/symupload.xcodeproj` and build the p
 
 > If your application generates large sym file sizes, or your network bandwidth is limited you may run into upload timeouts. If this happens, increase the value of `timeoutInterval` in `breakpad/src/src/common/mac/HTTPMultipartUpload.m` and rebuild the symupload project.
 
-### Running symupload
+### Running symupload ([ref](https://github.com/google/breakpad/blob/a2d3e8b2d5f8f3de06eefec50566c9a54d7cf0a6/src/tools/mac/symupload/symupload.m#L140))
 
 * `./symupload "path/to/myApp.sym" "https://{database}.bugsplat.com/post/bp/symbol/breakpadsymbols.php?appName={appName}&appVer={appVersion}"`
 * Be sure to replace {database} with your BugSplat database
@@ -186,11 +186,11 @@ Open `breakpad/src/src/tools/mac/sym_upload/symupload.xcodeproj` and build the p
 
 Run your application to generate a crash report. The crash report should show up on BugSplat's [Crashes](https://app.bugsplat.com/v2/crashes) page. Click the number in the ID column to see more information about the crash report. If everything is set up correctly you should see something like this:
 
-// TODO BG myQtCrasher sample image
+![BugSplat Crash page](https://bugsplat-public.s3.amazonaws.com/myQtCrasher/myQtCrasher.png)
 
 ## Troubleshooting
 
-The Debugger Output tab on the Crash page will show you the output from minidump_stackwalk. If file names and line numbers are not being displayed in the stack trace, the most common cause is mismatch sym files. Look for the following line in the Debugger Output tab to determine the identifier of the module that was loaded at crash time.
+The Debugger Output tab on the Crash page will show you the output from minidump_stackwalk. If file names and line numbers are not being displayed in the stack trace, the most common cause is mismatched sym files. Look for the following line in the Debugger Output tab to determine the identifier of the module that was loaded at crash time.
 
 ```
 2020-04-23 09:42:03: simple_symbol_supplier.cc:196: INFO: No symbol file at /www/src/RemoteStackAnalyzer/build/symbols/breakpad/Fred/myQtCrasher-1.0/myQtCrasher/63DE7DDC72203043B92951A0582ADE1B0/myQtCrasher.sym
